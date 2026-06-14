@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+:root {
+  --color-panel-light: #eec39a;
+  --color-panel-dark: #cc9f7a;
+  --color-border-heavy: #3d2616;
+  --color-text: #2d1b11;
+  --color-hp: #e15c60;
+  --color-sp: #51aade;
+  --color-exp: #8ec342;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'VT323', monospace;
+  background-color: #000;
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.game-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.scene-background {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+}
+
+.hud-panel {
+  position: absolute;
+  z-index: 10;
+  background-color: var(--color-panel-light);
+  border: 6px solid var(--color-panel-dark);
+  outline: 4px solid var(--color-border-heavy);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+}
+
+.top-left-hud {
+  top: 20px;
+  left: 20px;
+  width: 250px;
+}
+
+.top-right-hud {
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+
+.bottom-tabs {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  gap: 12px;
+  background-color: var(--color-panel-dark);
+  border: 6px solid var(--color-panel-dark);
+  outline: 4px solid var(--color-border-heavy);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+  padding: 8px;
+}
+
+.pixel-tab {
+  padding: 10px 24px;
+  background-color: var(--color-panel-light);
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: bold;
+  border: 2px solid var(--color-border-heavy);
+  box-shadow: inset 2px 2px 0 rgba(255,255,255,0.4), inset -2px -2px 0 rgba(0,0,0,0.2);
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.pixel-tab.active {
+  background-color: #ffecd2;
+  box-shadow: inset 4px 4px 0 rgba(0,0,0,0.1);
+  transform: translateY(2px);
+}
+
+/* Action Buttons */
+.action-btn {
+  background-color: var(--color-panel-light);
+  border: 2px solid var(--color-border-heavy);
+  padding: 10px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: inset 2px 2px 0 rgba(255,255,255,0.5), inset -2px -2px 0 rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+.action-btn:active { box-shadow: inset 4px 4px 0 rgba(0,0,0,0.2); transform: scale(0.95); }
+.action-btn:disabled { filter: grayscale(1); opacity: 0.6; cursor: not-allowed; }
+
+/* Mini Progress Bars */
+.mini-bar-wrapper {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+  font-size: 18px; font-weight: bold;
+}
+.mini-bar-bg {
+  width: 140px; height: 16px; background: #333; border: 2px solid var(--color-border-heavy); border-radius: 4px; overflow: hidden;
+}
+.mini-bar-fill { height: 100%; transition: width 0.3s; }
+.exp-fill { background: var(--color-exp); }
+.sp-fill { background: var(--color-sp); }
+.hp-fill { background: var(--color-hp); }
+
+/* Modals */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Base UI Components (shared) */
+.pixel-panel {
+  background-color: var(--color-panel-light);
+  border: 6px solid var(--color-panel-dark);
+  outline: 4px solid var(--color-border-heavy);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.pixel-input, .pixel-btn { font-family: inherit; font-size: 20px; }
+.pixel-btn {
+  background-color: var(--color-exp); border: 2px solid var(--color-border-heavy); color: #fff; padding: 8px 16px; cursor: pointer;
+  box-shadow: inset 2px 2px 0 rgba(255,255,255,0.4), inset -2px -2px 0 rgba(0,0,0,0.2);
+}
+.pixel-btn:active { transform: scale(0.95); }
+.pixel-danger { background-color: var(--color-hp); }
+
+@keyframes float {
+  0% { transform: translateY(0px) translateX(-50%); }
+  50% { transform: translateY(-10px) translateX(-50%); }
+  100% { transform: translateY(0px) translateX(-50%); }
+}
+.float-anim { animation: float 3s ease-in-out infinite; }
